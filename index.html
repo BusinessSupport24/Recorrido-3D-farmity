@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Recorrido 3D | Farmity Business Lounge</title>
+  <meta name="description" content="Recorre la sede de Farmity Business Lounge en Usaquén: oficinas, coworking, aulas, sala de podcast, cafetería y Cat Zone.">
+  <meta name="theme-color" content="#2B2450">
+  <link rel="icon" type="image/png" href="assets/gato-navy.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=091fe32a">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app">
+    <main class="stage" id="stage">
+      <canvas id="scene" aria-label="Maqueta 3D de la sede de Farmity"></canvas>
+      <div class="labels" id="labels"></div>
+
+      <header class="topbar">
+        <a class="brand" href="https://farmity.co/" target="_blank" rel="noopener" aria-label="Farmity Business Lounge">
+          <img src="assets/logo-farmity.png" alt="Farmity Business Lounge" width="1356" height="316">
+        </a>
+        <div class="views" role="group" aria-label="Vista de la maqueta">
+          <button type="button" data-view="all" class="on">Vista general</button>
+          <button type="button" data-view="1">Piso 1</button>
+          <button type="button" data-view="2">Piso 2</button>
+        </div>
+      </header>
+
+      <p class="hint" id="hint">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7 7l-4 5 4 5M17 7l4 5-4 5"/></svg>
+        Arrastra para girar · acerca con la rueda o con dos dedos · toca un espacio
+      </p>
+      <p class="note">Contorno según catastro · distribución aproximada</p>
+
+      <div class="loader" id="loader">
+        <img src="assets/gato-navy.png" alt="">
+        <span>Preparando el recorrido…</span>
+      </div>
+    </main>
+
+    <aside class="panel" id="panel" aria-live="polite">
+      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+      <div class="panel-scroll" id="panelBody"></div>
+    </aside>
+  </div>
+
+  <noscript>Este recorrido necesita JavaScript.</noscript>
+  <script type="module" src="app.js?v=091fe32a"></script>
+</body>
+</html>
